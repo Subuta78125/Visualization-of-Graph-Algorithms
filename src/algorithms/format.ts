@@ -16,7 +16,7 @@ export function formatBfsStep(s: BfsStep): string {
     if (s.type === 'enqueue') {
         return `enqueue ${s.vertex} Q=${formatList(s.queue)}`; 
     }
-    return `dequeue ${s.vertex} Q=${formatList(s.queue)} .visited=${s.order.join(' ')}`;
+    return `dequeue ${s.vertex} Q=${formatList(s.queue)} visited=${s.order.join(' ')}`;
 }
 
 // DFSのフォーマット
