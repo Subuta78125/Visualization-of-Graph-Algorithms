@@ -71,7 +71,7 @@ export function dijkstra(graph: AdjacencyMatrix, start: number): DijkstraResult 
 // prevをゴールから逆にたどって経路を作る
 export function getPath(prev: number[], start: number, goal: number): number[] {
     const path: number[] = [];
-    for (let v = goal; v !== 1; v = prev[v]) {
+    for (let v = goal; v !== -1; v = prev[v]) {
         path.unshift(v); // 先頭に追加
     }
     return path[0] === start ? path : [];
