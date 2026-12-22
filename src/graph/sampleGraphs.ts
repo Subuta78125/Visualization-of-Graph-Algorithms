@@ -16,7 +16,7 @@ export const graph1: AdjacencyMatrix = [
 ];
 
 /**
- * 図2: ダイクストラ陽の重み付きグラフ
+ * 図2: ダイクストラ法の重み付きグラフ
  */
 export const graph2: AdjacencyMatrix = [
   //  0   1   2   3   4   5

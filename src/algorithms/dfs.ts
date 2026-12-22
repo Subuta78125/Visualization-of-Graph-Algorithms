@@ -25,11 +25,11 @@ export function dfs(graph: AdjacencyMatrix, start: number): DfsStep[] {
     stack.push(start);
     steps.push({type: 'push', vertex: start, stack: [...stack], order: [...order]});
 
-    // 幅優先探索のアルゴリズム
+    // 深さ優先探索のアルゴリズム
     while(stack.length > 0) {
         const u = stack[stack.length - 1]; // 取り出さずに先頭を見る
         
-        // uのみ訪問の隣接頂点のうち、番号が最も小さいものを探す
+        // uの未訪問の隣接頂点のうち、番号が最も小さいものを探す
         let next = -1;
         for (let w = 0; w < n; w++) {
             if (graph[u][w] !== 0 && !visited[w]) {
