@@ -12,6 +12,9 @@ type Props = {
   pathEdges?: Edge[]; // 最短経路の辺
   visited?: boolean[]; // 訪問済み・確定済み頂点
   badges?: (string | null)[]; // 頂点の中、名前の下に出す数字
+  frontier?: boolean[]; // キュー・スタックに入っている / distが暫定の頂点(黄色)
+  current?: number; // 今のステップで操作した頂点(光らせる)
+  activeEdge?: Edge; // 今のステップで調べた辺(オレンジの矢印)
 };
 
 const R = 22; // 頂点の円の半径
@@ -47,6 +50,9 @@ export function GraphView({
   pathEdges = [],
   visited = [],
   badges = [],
+  frontier = [],
+  current,
+  activeEdge,
 }: Props) {
   const n = graph.length;
 
@@ -57,6 +63,15 @@ export function GraphView({
       if (graph[i][j] !== 0) edges.push([i, j]);
     }
   }
+
+  // 頂点の状態に合わせてCSSのクラス名を決める
+  const vertexClass = (v: number): string => {
+    let className = "vertex";
+    if (frontier[v]) className += " frontier";
+    else if (visited[v]) className += " visited";
+    if (current === v) className += " current";
+    return className;
+  };
 
   return (
     <svg className="graph-view" viewBox="0 0 480 300">
@@ -86,14 +101,33 @@ export function GraphView({
         >
           <path d="M0,0 L10,5 L0,10 z" fill="#dc2626" />
         </marker>
+        <marker
+          id="arrow-active"
+          viewBox="0 0 10 10"
+          refX="9"
+          refY="5"
+          markerUnits="userSpaceOnUse"
+          markerWidth="12"
+          markerHeight="12"
+          orient="auto"
+        >
+          <path d="M0,0 L10,5 L0,10 z" fill="#f97316" />
+        </marker>
       </defs>
 
       {/* 辺 */}
       {edges.map(([a, b]) => {
+        const onActive = activeEdge ? findEdge([activeEdge], a, b) : undefined;
         const onPath = findEdge(pathEdges, a, b);
         const onTree = findEdge(treeEdges, a, b);
-        const directed = onPath ?? onTree; // 向きを持つ辺なら矢印を付ける
-        const kind = onPath ? "path" : onTree ? "tree" : "normal";
+        const directed = onActive ?? onPath ?? onTree; // 向きを持つ辺なら矢印を付ける
+        const kind = onActive
+          ? "active"
+          : onPath
+            ? "path"
+            : onTree
+              ? "tree"
+              : "normal";
 
         const p = positions[directed ? directed.from : a];
         const q = positions[directed ? directed.to : b];
@@ -123,12 +157,7 @@ export function GraphView({
       {/* 頂点 */}
       {positions.map((p, v) => (
         <g key={v}>
-          <circle
-            className={visited[v] ? "vertex visited" : "vertex"}
-            cx={p.x}
-            cy={p.y}
-            r={R}
-          />
+          <circle className={vertexClass(v)} cx={p.x} cy={p.y} r={R} />
           {badges[v] != null ? (
             <>
               {/* 数字があるときは、名前を少し上にずらして下に数字を出す */}

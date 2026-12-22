@@ -16,8 +16,13 @@ function describe(s: DijkstraStep): string {
   }
 }
 
+type Props = {
+  steps: DijkstraStep[];
+  current: number; // 今のステップの番号(ここまでの行を表示する)
+};
+
 // dist配列の変化を1ステップ1行の表にする
-export function DistTable({ steps }: { steps: DijkstraStep[] }) {
+export function DistTable({ steps, current }: Props) {
   const n = steps[0].dist.length;
   const vertices = Array.from({ length: n }, (_, i) => i);
 
@@ -33,8 +38,8 @@ export function DistTable({ steps }: { steps: DijkstraStep[] }) {
         </tr>
       </thead>
       <tbody>
-        {steps.map((s, i) => (
-          <tr key={i}>
+        {steps.slice(0, current + 1).map((s, i) => (
+          <tr key={i} className={i === current ? "current-row" : ""}>
             <td>{i}</td>
             <td className="op">{describe(s)}</td>
             {s.dist.map((d, v) => {

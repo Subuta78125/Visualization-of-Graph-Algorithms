@@ -168,3 +168,202 @@
   margin-right: 8px;
   border-radius: 4px;
 }
+/* ---------- Step 3 ---------- */
+
+/* 再生ボタンの列 */
+.player {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.player button {
+  min-width: 40px;
+  padding: 6px 10px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.player button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.player button.play {
+  min-width: 120px;
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+  font-weight: bold;
+}
+
+.player input[type='range'] {
+  flex: 1;
+  min-width: 160px;
+}
+
+.player-count {
+  font-variant-numeric: tabular-nums; /* 数字の幅をそろえて表示がガタつかないようにする */
+  min-width: 56px;
+  text-align: right;
+}
+
+.player label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+}
+
+/* 今のステップの説明 */
+.step-text {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  background: #fff7ed;
+  border-left: 4px solid #f97316;
+  font-family: monospace;
+  font-size: 15px;
+  white-space: pre;
+}
+
+/* 頂点の状態（色が少しずつ変わるようにする） */
+.vertex {
+  transition:
+    fill 0.3s,
+    stroke 0.3s;
+}
+
+.vertex.frontier {
+  fill: #fef08a;
+  stroke: #ca8a04;
+}
+
+.vertex.current {
+  stroke: #f97316;
+  stroke-width: 4;
+  animation: glow 1s ease-in-out infinite; /* 光り続ける */
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 2px #f97316);
+  }
+  50% {
+    filter: drop-shadow(0 0 10px #f97316);
+  }
+}
+
+.edge {
+  transition: stroke 0.3s;
+}
+
+.edge-active {
+  stroke: #f97316;
+  stroke-width: 4;
+  stroke-dasharray: 8 4; /* 点線にして流れるように動かす */
+  animation: flow 0.6s linear infinite;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+
+/* 凡例（頂点の色） */
+.legend.current-v {
+  border: 2px solid #f97316;
+}
+
+.legend.frontier-v {
+  background: #fef08a;
+}
+
+.legend.visited-v {
+  background: #bfdbfe;
+}
+
+/* キュー・スタックの中身 */
+.container-view {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.container-label {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.boxes {
+  display: flex;
+  gap: 4px;
+  min-height: 36px;
+  align-items: center;
+}
+
+.box {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ca8a04;
+  border-radius: 4px;
+  background: #fef08a;
+  font-weight: bold;
+}
+
+.box.new {
+  animation: pop-in 0.4s ease-out; /* 入ったときに少し大きくなってから戻る */
+}
+
+@keyframes pop-in {
+  from {
+    transform: scale(1.5);
+    background: #f97316;
+  }
+}
+
+.empty {
+  color: #999;
+  font-size: 14px;
+}
+
+/* 実行ログ（行ごとに表示する） */
+.log {
+  position: relative; /* 行の位置（offsetTop）をこの枠を基準にする */
+  font-family: monospace;
+}
+
+.log-line {
+  white-space: pre;
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+.log-line.current {
+  background: #f97316;
+  color: #fff;
+}
+
+.log-line.future {
+  opacity: 0.35;
+}
+
+.log-footer {
+  white-space: pre;
+}
+
+/* dist の表で今の行を強調する */
+.dist-table tr.current-row td {
+  box-shadow:
+    inset 0 2px #f97316,
+    inset 0 -2px #f97316; /* 行の上下にオレンジの線を引く */
+}

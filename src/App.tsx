@@ -23,7 +23,7 @@ function App() {
 
   return (
     <main className="app">
-      <h1>グラフ探索アルゴリズムの可視化（Step 2：図による可視化）</h1>
+      <h1>グラフ探索アルゴリズムの可視化（Step 3：アニメーション）</h1>
 
       <div className="controls">
         <label>
@@ -60,10 +60,11 @@ function App() {
         )}
       </div>
 
+      {/* key が変わると部品が作り直され、再生位置が 0 に戻る */}
       {algorithm === 'dijkstra' ? (
-        <DijkstraSection start={safeStart} goal={safeGoal} />
+        <DijkstraSection key={safeStart} start={safeStart} goal={safeGoal} />
       ) : (
-        <TraversalSection algorithm={algorithm} start={safeStart} />
+        <TraversalSection key={`${algorithm}-${safeStart}`} algorithm={algorithm} start={safeStart} />
       )}
     </main>
   );
