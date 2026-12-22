@@ -3,41 +3,11 @@
  */
 import { useState } from 'react';
 import { graph1, graph2 } from './graph/sampleGraphs.ts';
-import { bfs } from './algorithms/bfs.ts';
-import { dfs } from './algorithms/dfs.ts';
-import { dijkstra, getPath } from './algorithms/dijkstra.ts';
-import { formatBfsStep, formatDfsStep, formatDijkstraStep, formatDist } from './algorithms/format.ts';
+import { TraversalSection } from './components/TraversalSection.tsx';
+import { DijkstraSection } from './components/DijkstraSection.tsx';
 import './App.css';
 
 type Algorithm = 'bfs' | 'dfs' | 'dijkstra';
-
-// 選んだアルゴリズムを実行し、表示するログの行を作る
-function buildLog(algorithm: Algorithm, start: number, goal: number): string[] {
-  if (algorithm === 'bfs') {
-    const steps = bfs(graph1, start);
-    const order = steps[steps.length - 1].order;
-    return [...steps.map(formatBfsStep), '', '--- BFS 訪問順序 ---', order.join(' ')];
-  }
-
-  if (algorithm === 'dfs') {
-    const steps = dfs(graph1, start);
-    const order = steps[steps.length - 1].order;
-    return [...steps.map(formatDfsStep), '', '--- DFS 訪問順序 ---', order.join(' ')];
-  }
-
-  const { steps, dist, prev } = dijkstra(graph2, start);
-  const path = getPath(prev, start, goal);
-  return [
-    ...steps.map(formatDijkstraStep),
-    '',
-    '--- 最短距離 dist[] ---',
-    ...dist.map((d, i) => `v${i}: ${formatDist(d)}`),
-    '',
-    `--- v${start} → v${goal} の最短経路 ---`,
-    path.length > 0 ? path.join(' → ') : '到達できません',
-    `最短距離 = ${formatDist(dist[goal])}`,
-  ];
-}
 
 function App() {
   const [algorithm, setAlgorithm] = useState<Algorithm>('bfs');
@@ -51,11 +21,9 @@ function App() {
   const safeGoal = Math.min(goal, n - 1);
   const vertices = Array.from({ length: n }, (_, i) => i); // [0, 1, ..., n-1]
 
-  const lines = buildLog(algorithm, safeStart, safeGoal);
-
   return (
     <main className="app">
-      <h1>グラフ探索アルゴリズムの可視化（Step 1：CUI）</h1>
+      <h1>グラフ探索アルゴリズムの可視化（Step 2：図による可視化）</h1>
 
       <div className="controls">
         <label>
@@ -92,7 +60,11 @@ function App() {
         )}
       </div>
 
-      <pre className="log">{lines.join('\n')}</pre>
+      {algorithm === 'dijkstra' ? (
+        <DijkstraSection start={safeStart} goal={safeGoal} />
+      ) : (
+        <TraversalSection algorithm={algorithm} start={safeStart} />
+      )}
     </main>
   );
 }

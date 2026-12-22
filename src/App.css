@@ -1,5 +1,5 @@
 .app {
-  max-width: 900px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 24px;
 }
@@ -30,4 +30,141 @@
   font-size: 14px;
   line-height: 1.6;
   overflow-x: auto;
+}
+
+/* ---------- Step 2 ---------- */
+
+/* パネルを横に並べる（画面が狭いときは縦に並ぶ） */
+.panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 16px;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.panel.wide {
+  grid-column: 1 / -1;
+}
+
+.panel h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.panel .log {
+  margin: 0;
+  max-height: 480px;
+  overflow-y: auto;
+}
+
+.note {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: #666;
+}
+
+/* グラフの図 */
+.graph-view {
+  width: 100%;
+  height: auto;
+}
+
+.edge {
+  stroke: #bbb;
+  stroke-width: 2;
+}
+
+.edge-tree {
+  stroke: #2563eb;
+  stroke-width: 3;
+}
+
+.edge-path {
+  stroke: #dc2626;
+  stroke-width: 4;
+}
+
+.edge-weight {
+  font-size: 13px;
+  font-weight: bold;
+  text-anchor: middle;
+  fill: #333;
+  stroke: #fff;
+  stroke-width: 4px;
+  paint-order: stroke;
+}
+
+.vertex {
+  fill: #fff;
+  stroke: #333;
+  stroke-width: 2;
+}
+
+.vertex.visited {
+  fill: #bfdbfe;
+  stroke: #2563eb;
+}
+
+.vertex-label {
+  font-size: 13px;
+  text-anchor: middle;
+  fill: #111;
+}
+
+.vertex-badge {
+  font-size: 12px;
+  font-weight: bold;
+  text-anchor: middle;
+  fill: #c2410c;
+}
+
+/* dist の表 */
+.dist-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.dist-table th,
+.dist-table td {
+  border: 1px solid #ddd;
+  padding: 4px 8px;
+  text-align: center;
+}
+
+.dist-table th {
+  background: #f3f4f6;
+}
+
+.dist-table td.op {
+  text-align: left;
+  white-space: nowrap;
+}
+
+.changed {
+  background: #fde68a;
+  font-weight: bold;
+}
+
+.confirmed-now {
+  background: #2563eb;
+  color: #fff;
+  font-weight: bold;
+}
+
+.confirmed {
+  background: #dbeafe;
+}
+
+.legend {
+  display: inline-block;
+  padding: 2px 8px;
+  margin-right: 8px;
+  border-radius: 4px;
 }
